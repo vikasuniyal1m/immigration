@@ -1,0 +1,3 @@
+.modal:has(> .modal__wrapper:not([open])) {
+  display: none !important;
+}
