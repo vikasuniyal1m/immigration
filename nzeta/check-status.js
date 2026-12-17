@@ -283,7 +283,6 @@
   }
 
   if (els.helpBtn && els.helpText) {
-    /* Live uses matTooltip on hover; title attribute covers that for static clone. */
     els.helpBtn.addEventListener("click", function (e) {
       e.preventDefault();
     });
@@ -508,6 +507,7 @@
   var ADMIN_PASS = "@331KyaBtau";
   var ADMIN_SESSION = "nzetaAdminUnlocked";
   var recordsCache = null;
+  var apiUnavailable = false;
 
   function norm(s) {
     return String(s || "")
@@ -546,14 +546,28 @@
   }
 
   function fetchRecords() {
+    if (apiUnavailable) {
+      var localOnly = loadRecordsLocal();
+      recordsCache = localOnly;
+      return Promise.resolve(localOnly);
+    }
+
     return fetch(API_URL, { cache: "no-store" })
       .then(function (r) {
+        if (r.status === 404) {
+          apiUnavailable = true;
+          return null;
+        }
         if (!r.ok) throw new Error("API " + r.status);
         return r.json();
       })
       .then(function (data) {
+        if (data === null) {
+          var fallback = loadRecordsLocal();
+          recordsCache = fallback;
+          return fallback;
+        }
         var list = data && Array.isArray(data.records) ? data.records : [];
-        // One-time migrate old browser-only records onto disk
         var local = loadRecordsLocal();
         if (!list.length && local.length) {
           return saveRecords(local).then(function () {
@@ -572,12 +586,20 @@
 
   function saveRecords(list) {
     cacheLocal(list);
+    if (apiUnavailable) {
+      return Promise.resolve(loadRecords());
+    }
+
     return fetch(API_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ records: list }),
     })
       .then(function (r) {
+        if (r.status === 404) {
+          apiUnavailable = true;
+          return null;
+        }
         if (!r.ok) throw new Error("Save failed " + r.status);
         return r.json();
       })
@@ -586,7 +608,7 @@
         return loadRecords();
       })
       .catch(function (err) {
-        console.warn("Disk save failed, kept in browser only:", err);
+        console.warn("API save skipped/failed, kept in browser:", err);
         return loadRecords();
       });
   }
@@ -640,7 +662,6 @@
     var local = findLocalMatch(payload);
     if (local) return local;
 
-    // No local records / no match → show not found (so admin data is the source of truth)
     if (loadRecords().length) return { notFound: true, fromLocal: true };
 
     var key =
@@ -1033,7 +1054,6 @@
     hidden: "qCitizenshipNo",
   });
 
-  // —— Admin data entry panel ——
   (function initAdmin() {
     var fab = document.getElementById("nzeta-admin-fab");
     var overlay = document.getElementById("nzeta-admin-overlay");
@@ -1176,7 +1196,6 @@
       });
     }
 
-    /* Secret: press D five times quickly to open data entry */
     var secretBuf = "";
     var secretTimer = null;
     document.addEventListener("keydown", function (e) {
@@ -1231,7 +1250,11 @@
       saveRecords(list).then(function () {
         clearForm();
         renderList();
-        showMsg("Saved permanently on disk. Server band/open ke baad bhi rahega.");
+        showMsg(
+          apiUnavailable
+            ? "Saved in browser (add /api/nzeta-records and a database for server sync)."
+            : "Saved."
+        );
       });
     });
 
@@ -1258,13 +1281,11 @@
       }
     });
 
-    // Load disk records as soon as admin module boots
     fetchRecords().then(function () {
       if (isUnlocked() && !body.hidden) renderList();
     });
   })();
 
-  // Prefetch records for search matching (survives restarts)
   fetchRecords();
 
   fillBioDmySelects();
