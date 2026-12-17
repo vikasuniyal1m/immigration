@@ -507,7 +507,6 @@
   var ADMIN_PASS = "@331KyaBtau";
   var ADMIN_SESSION = "nzetaAdminUnlocked";
   var recordsCache = null;
-  var apiUnavailable = false;
 
   function norm(s) {
     return String(s || "")
@@ -546,36 +545,20 @@
   }
 
   function fetchRecords() {
-    if (apiUnavailable) {
-      var localOnly = loadRecordsLocal();
-      recordsCache = localOnly;
-      return Promise.resolve(localOnly);
-    }
-
     return fetch(API_URL, { cache: "no-store" })
       .then(function (r) {
-        if (r.status === 404) {
-          apiUnavailable = true;
-          return null;
-        }
         if (!r.ok) throw new Error("API " + r.status);
         return r.json();
       })
       .then(function (data) {
-        if (data === null) {
-          var fallback = loadRecordsLocal();
-          recordsCache = fallback;
-          return fallback;
-        }
         var list = data && Array.isArray(data.records) ? data.records : [];
-        var local = loadRecordsLocal();
-        if (!list.length && local.length) {
-          return saveRecords(local).then(function () {
-            return local;
-          });
+        if (list.length) {
+          cacheLocal(list);
+          return list;
         }
-        cacheLocal(list);
-        return list;
+        var local = loadRecordsLocal();
+        recordsCache = local;
+        return local;
       })
       .catch(function () {
         var local = loadRecordsLocal();
@@ -586,35 +569,29 @@
 
   function saveRecords(list) {
     cacheLocal(list);
-    if (apiUnavailable) {
-      return Promise.resolve(loadRecords());
-    }
-
     return fetch(API_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ records: list }),
     })
       .then(function (r) {
-        if (r.status === 404) {
-          apiUnavailable = true;
-          return null;
-        }
         if (!r.ok) throw new Error("Save failed " + r.status);
         return r.json();
       })
       .then(function (data) {
-        if (data && Array.isArray(data.records)) cacheLocal(data.records);
+        if (data && Array.isArray(data.records) && data.records.length) {
+          cacheLocal(data.records);
+        }
         return loadRecords();
       })
       .catch(function (err) {
-        console.warn("API save skipped/failed, kept in browser:", err);
+        console.warn("API save failed, kept in browser:", err);
         return loadRecords();
       });
   }
 
   function recordToResultItem(rec) {
-    var status = rec.etaStatus || "Issued";
+    var status = rec.etaStatus || "Approved";
     var hideEtaExpiry =
       !rec.etaExpiryDate ||
       /pending|invalid|declined/i.test(status);
@@ -634,7 +611,7 @@
 
   function findLocalMatch(payload) {
     var records = loadRecords();
-    if (!records.length) return null;
+    if (!records.length) return { notFound: true, fromLocal: true };
 
     var pass = norm(payload.travelDocumentNumber);
     var cit = norm(payload.citizenship);
@@ -642,7 +619,7 @@
 
     var matches = records.filter(function (r) {
       if (norm(r.passportNumber) !== pass) return false;
-      if (norm(r.citizenship) !== cit) return false;
+      if (cit && norm(r.citizenship) !== cit) return false;
       if (ref && norm(r.etaReferenceNumber) !== ref) return false;
       if (!ref && payload.dateOfBirth && r.dateOfBirth) {
         if (String(r.dateOfBirth) !== String(payload.dateOfBirth)) return false;
@@ -659,84 +636,7 @@
   }
 
   function demoLookup(payload) {
-    var local = findLocalMatch(payload);
-    if (local) return local;
-
-    if (loadRecords().length) return { notFound: true, fromLocal: true };
-
-    var key =
-      (payload.etaReferenceNumber || "") +
-      "|" +
-      (payload.travelDocumentNumber || "") +
-      "|" +
-      (payload.citizenship || "");
-    var sum = 0;
-    for (var i = 0; i < key.length; i++) sum += key.charCodeAt(i);
-    var mod = sum % 5;
-    var expiry = new Date();
-    expiry.setFullYear(expiry.getFullYear() + 2);
-    var passExp = payload.passportExpiryDate || expiry.toISOString().slice(0, 10);
-
-    var statuses = [
-      {
-        status: "Issued",
-        cls: "status-issued",
-        conditions:
-          "This NZeTA authorises you to transit New Zealand by air, to and from Australia. If you wish to enter New Zealand at any time, you must apply for a visitor visa before travelling to New Zealand.",
-        hideEtaExpiry: false,
-        hideConditions: false,
-      },
-      {
-        status: "Pending",
-        cls: "status-pending",
-        conditions: "Your request is still being processed.",
-        hideEtaExpiry: true,
-        hideConditions: false,
-      },
-      {
-        status: "Not found",
-        cls: "status-invalid",
-        conditions: "",
-        hideEtaExpiry: true,
-        hideConditions: true,
-        notFound: true,
-      },
-      {
-        status: "Invalid (Withdrawn)",
-        cls: "status-invalid",
-        conditions: "",
-        hideEtaExpiry: true,
-        hideConditions: true,
-      },
-      {
-        status: "Invalid (Replaced)",
-        cls: "status-invalid",
-        conditions: "This NZeTA was replaced by a newer request.",
-        hideEtaExpiry: true,
-        hideConditions: false,
-      },
-    ];
-    var s = statuses[mod];
-    if (s.notFound) return { notFound: true };
-
-    var ref = payload.etaReferenceNumber || "NZeTA" + String(1000000 + (sum % 9000000));
-
-    return {
-      notFound: false,
-      items: [
-        {
-          etaReferenceNumber: String(ref).toUpperCase(),
-          etaStatus: s.status,
-          statusClass: s.cls,
-          etaExpiryDate: formatDateNZ(expiry.toISOString()),
-          conditions: s.conditions,
-          passportNumber: String(payload.travelDocumentNumber || "").toUpperCase(),
-          passportExpiryDate: formatDateNZ(passExp),
-          hideEtaExpiry: s.hideEtaExpiry,
-          hideConditions: s.hideConditions || !s.conditions,
-        },
-      ],
-    };
+    return findLocalMatch(payload);
   }
 
   function escHtml(v) {
@@ -1250,11 +1150,7 @@
       saveRecords(list).then(function () {
         clearForm();
         renderList();
-        showMsg(
-          apiUnavailable
-            ? "Saved in browser (add /api/nzeta-records and a database for server sync)."
-            : "Saved."
-        );
+        showMsg("Saved permanently on disk. Server band/open ke baad bhi rahega.");
       });
     });
 
