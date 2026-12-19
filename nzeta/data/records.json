@@ -12,26 +12,14 @@
     "updatedAt": ""
   },
   {
-    "id": "rba67a895ff5445ce",
-    "etaReferenceNumber": "E10857763",
-    "passportNumber": "S8789679",
-    "citizenship": "India",
-    "etaStatus": "In Processing",
-    "etaExpiryDate": "2029-12-02",
-    "conditions": "Your NZeTA  Work Visa application is currently under processing. A final decision on your application is pending. You are not authorised to enter or work in New Zealand until the visa has been approved and issued.",
-    "passportExpiryDate": "2029-06-19",
-    "dateOfBirth": "",
-    "updatedAt": ""
-  },
-  {
     "id": "r7041e60d3e394430",
     "etaReferenceNumber": "E10857804",
-    "passportNumber": "V1443801",
+    "passportNumber": "S8789679",
     "citizenship": "India",
     "etaStatus": "Approved",
-    "etaExpiryDate": "2029-11-03 00:00:00",
+    "etaExpiryDate": "2029-12-02 00:00:00",
     "conditions": "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
-    "passportExpiryDate": "2031-07-29",
+    "passportExpiryDate": "2029-06-19",
     "dateOfBirth": "",
     "updatedAt": ""
   },
