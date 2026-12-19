@@ -610,11 +610,13 @@
         cacheLocal(jsonList);
         return jsonList;
       })
-      .catch(function () {
-        var fallback = DEFAULT_RECORDS.slice();
-        recordsCache = fallback;
-        return fallback;
-      });
+          .catch(function () {
+      var fallback = DEFAULT_RECORDS.slice();
+      recordsCache = fallback;
+      cacheLocal(fallback);
+      return fallback;
+    });
+
   }
 
   function saveRecords(list) {
