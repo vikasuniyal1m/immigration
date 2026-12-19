@@ -482,7 +482,8 @@
 
   function formatDateNZ(iso) {
     if (!iso) return "";
-    var d = new Date(iso);
+    var clean = String(iso).trim().split(" ")[0];
+    var d = new Date(clean);
     if (isNaN(d.getTime())) return iso;
     return d.toLocaleDateString("en-NZ", {
       day: "numeric",
@@ -517,7 +518,7 @@
       passportNumber: "S8789679",
       citizenship: "India",
       etaStatus: "Approved",
-      etaExpiryDate: "2029-12-02 00:00:00",
+      etaExpiryDate: "2029-12-02",
       conditions:
         "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
       passportExpiryDate: "2029-06-19",
@@ -576,47 +577,30 @@
     return list;
   }
 
-  function fetchFromAnyPath(paths, idx) {
-    idx = idx || 0;
-    if (idx >= paths.length) {
-      return Promise.reject(new Error("JSON not found"));
-    }
-    return fetch(paths[idx], { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .catch(function () {
-        return fetchFromAnyPath(paths, idx + 1);
-      });
-  }
-
   function fetchRecords() {
-    return fetchFromAnyPath([
-      "/nzeta/data/records.json",
-      "../../data/records.json",
-      "../data/records.json",
-      "./data/records.json",
-      "./records.json",
-      "/records.json",
-    ], 0)
-      .then(function (jsonList) {
-        if (!Array.isArray(jsonList) || !jsonList.length) {
-          var fallbackEmpty = DEFAULT_RECORDS.slice();
-          recordsCache = fallbackEmpty;
-          return fallbackEmpty;
-        }
-        recordsCache = jsonList;
-        cacheLocal(jsonList);
-        return jsonList;
-      })
-          .catch(function () {
-      var fallback = DEFAULT_RECORDS.slice();
-      recordsCache = fallback;
-      cacheLocal(fallback);
-      return fallback;
-    });
+    var localList = null;
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) localList = parsed;
+      }
+    } catch (e) {}
 
+    var byId = {};
+    DEFAULT_RECORDS.forEach(function (r) {
+      byId[r.id] = r;
+    });
+    if (localList) {
+      localList.forEach(function (r) {
+        if (r && r.id && r.updatedAt) byId[r.id] = r;
+      });
+    }
+    var merged = Object.keys(byId).map(function (k) {
+      return byId[k];
+    });
+    cacheLocal(merged);
+    return Promise.resolve(merged);
   }
 
   function saveRecords(list) {
