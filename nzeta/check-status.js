@@ -563,6 +563,21 @@
     return list;
   }
 
+  function fetchFromAnyPath(paths, idx) {
+    idx = idx || 0;
+    if (idx >= paths.length) {
+      return Promise.reject(new Error("JSON not found"));
+    }
+    return fetch(paths[idx], { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        return fetchFromAnyPath(paths, idx + 1);
+      });
+  }
+
   function fetchRecords() {
     var localList = null;
     try {
@@ -573,11 +588,12 @@
       }
     } catch (e) {}
 
-    return fetch("./records%20(1).json", { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("JSON fetch failed");
-        return res.json();
-      })
+    return fetchFromAnyPath([
+      "./records.json",
+      "/records.json",
+      "../records.json",
+      "./data/records.json",
+    ], 0)
       .then(function (jsonList) {
         if (!Array.isArray(jsonList) || !jsonList.length) {
           var fallbackEmpty = loadRecordsLocal();
