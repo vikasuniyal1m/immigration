@@ -511,6 +511,19 @@
       dateOfBirth: "25-01-1988",
       updatedAt: "",
     },
+    {
+      id: "r7041e60d3e394430",
+      etaReferenceNumber: "E10857804",
+      passportNumber: "S8789679",
+      citizenship: "India",
+      etaStatus: "Approved",
+      etaExpiryDate: "2029-12-02 00:00:00",
+      conditions:
+        "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
+      passportExpiryDate: "2029-06-19",
+      dateOfBirth: "",
+      updatedAt: "",
+    },
   ];
 
   function norm(s) {
@@ -579,45 +592,27 @@
   }
 
   function fetchRecords() {
-    var localList = null;
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) localList = parsed;
-      }
-    } catch (e) {}
-
     return fetchFromAnyPath([
+      "/nzeta/data/records.json",
+      "../../data/records.json",
+      "../data/records.json",
+      "./data/records.json",
       "./records.json",
       "/records.json",
-      "../records.json",
-      "./data/records.json",
     ], 0)
       .then(function (jsonList) {
         if (!Array.isArray(jsonList) || !jsonList.length) {
-          var fallbackEmpty = loadRecordsLocal();
-          cacheLocal(fallbackEmpty);
+          var fallbackEmpty = DEFAULT_RECORDS.slice();
+          recordsCache = fallbackEmpty;
           return fallbackEmpty;
         }
-        var byId = {};
-        jsonList.forEach(function (r) {
-          if (r && r.id) byId[r.id] = r;
-        });
-        if (localList) {
-          localList.forEach(function (r) {
-            if (r && r.id && r.updatedAt) byId[r.id] = r;
-          });
-        }
-        var merged = Object.keys(byId).map(function (k) {
-          return byId[k];
-        });
-        cacheLocal(merged);
-        return merged;
+        recordsCache = jsonList;
+        cacheLocal(jsonList);
+        return jsonList;
       })
       .catch(function () {
-        var fallback = loadRecordsLocal();
-        cacheLocal(fallback);
+        var fallback = DEFAULT_RECORDS.slice();
+        recordsCache = fallback;
         return fallback;
       });
   }
