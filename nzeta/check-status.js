@@ -29,18 +29,8 @@
   var passportRe = /^[A-Za-z0-9.-]+$/;
   var etaNumRe = /\d+/;
   var MONTHS = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
   ];
 
   function pad2(n) {
@@ -511,14 +501,14 @@
     {
       id: "r67a07f2420de4ca4",
       etaReferenceNumber: "E10857749",
-      passportNumber: "AE790592",
+      passportNumber: "B8055508",
       citizenship: "India",
       etaStatus: "Approved",
-      etaExpiryDate: "2029-12-09",
+      etaExpiryDate: "2029-12-02",
       conditions:
         "The NZeTA authorises you to travel to and enter New Zealand for the purpose of employment, subject to the conditions and validity of your visa. You must comply with all visa conditions while in New Zealand.",
-      passportExpiryDate: "2035-08-06",
-      dateOfBirth: "10-03-1994",
+      passportExpiryDate: "2033-01-24",
+      dateOfBirth: "25-01-1988",
       updatedAt: "",
     },
   ];
@@ -528,6 +518,16 @@
       .trim()
       .toUpperCase()
       .replace(/\s+/g, " ");
+  }
+
+  function normalizeDob(val) {
+    var s = String(val || "").trim();
+    if (!s) return "";
+    var dmy = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    if (dmy) return dmy[3] + "-" + dmy[2] + "-" + dmy[1];
+    var ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (ymd) return ymd[1] + "-" + ymd[2] + "-" + ymd[3];
+    return s;
   }
 
   function statusClassFor(status) {
@@ -564,9 +564,46 @@
   }
 
   function fetchRecords() {
-    var list = loadRecordsLocal();
-    cacheLocal(list);
-    return Promise.resolve(list);
+    var localList = null;
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) localList = parsed;
+      }
+    } catch (e) {}
+
+    return fetch("./records%20(1).json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("JSON fetch failed");
+        return res.json();
+      })
+      .then(function (jsonList) {
+        if (!Array.isArray(jsonList) || !jsonList.length) {
+          var fallbackEmpty = loadRecordsLocal();
+          cacheLocal(fallbackEmpty);
+          return fallbackEmpty;
+        }
+        var byId = {};
+        jsonList.forEach(function (r) {
+          if (r && r.id) byId[r.id] = r;
+        });
+        if (localList) {
+          localList.forEach(function (r) {
+            if (r && r.id && r.updatedAt) byId[r.id] = r;
+          });
+        }
+        var merged = Object.keys(byId).map(function (k) {
+          return byId[k];
+        });
+        cacheLocal(merged);
+        return merged;
+      })
+      .catch(function () {
+        var fallback = loadRecordsLocal();
+        cacheLocal(fallback);
+        return fallback;
+      });
   }
 
   function saveRecords(list) {
@@ -607,7 +644,7 @@
       if (cit && norm(r.citizenship) !== cit) return false;
       if (ref && norm(r.etaReferenceNumber) !== ref) return false;
       if (!ref && payload.dateOfBirth && r.dateOfBirth) {
-        if (String(r.dateOfBirth) !== String(payload.dateOfBirth)) return false;
+        if (normalizeDob(r.dateOfBirth) !== normalizeDob(payload.dateOfBirth)) return false;
       }
       return true;
     });
