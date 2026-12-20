@@ -869,6 +869,38 @@
     });
   })();
 
+  // Glossary terms in page content — live renders <glossary-tooltip> with Vue
+  (function initGlossaryTooltips() {
+    function decode(b64) {
+      try {
+        return decodeURIComponent(escape(window.atob(b64 || "")));
+      } catch (e) {
+        return "";
+      }
+    }
+    function toFragment(html) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp;
+    }
+
+    qsa("main glossary-tooltip").forEach(function (el) {
+      var text = (el.getAttribute("button-text") || "").trim();
+      if (!text) {
+        el.parentNode.removeChild(el);
+        return;
+      }
+      var a = document.createElement("a");
+      a.className = "glossary-term";
+      a.textContent = text;
+      var more = qs("a[href]", toFragment(decode(el.getAttribute("read-more"))));
+      a.href = more ? more.getAttribute("href") : "/about-us/glossary/";
+      var summary = toFragment(decode(el.getAttribute("content"))).textContent.trim();
+      if (summary) a.title = summary;
+      el.parentNode.replaceChild(a, el);
+    });
+  })();
+
   // Find a visa — inline vue-select style dropdown
   qsa("[data-visa-select]").forEach(function (sel) {
     var toggle = qs(".vs__dropdown-toggle", sel);

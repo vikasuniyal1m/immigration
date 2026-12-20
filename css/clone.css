@@ -2302,6 +2302,15 @@ dialog.splash-login[open] {
   text-decoration-style: dashed;
   text-decoration-thickness: 0.2rem;
 }
+.glossary-term {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 0.4rem;
+}
+.glossary-term:hover {
+  text-decoration-thickness: 0.2rem;
+}
 /* Result CTA is a solid button — don't inherit glossary link styles */
 .decisiontree .step--result .decisiontree__result-link,
 .decisiontree .step--result a.decisiontree__result-link,

@@ -183,7 +183,8 @@ function pickTemplateSlug(toSlug) {
 }
 
 async function syncOne(slug) {
-  const liveSlug = LIVE_ALIASES[slug] || slug;
+  const [head, ...rest] = slug.split("/");
+  const liveSlug = LIVE_ALIASES[head] ? [LIVE_ALIASES[head], ...rest].join("/") : slug;
   const url = `${LIVE}/${liveSlug}/`;
   const liveHtml = await fetchText(url);
   let main = extractMain(liveHtml);
