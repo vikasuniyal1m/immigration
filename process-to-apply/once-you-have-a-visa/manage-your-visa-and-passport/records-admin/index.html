@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records Admin — VisaView / NZeTA</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2733; background: #f1f3f6; font-size: 14px; }
+  .bar { background: #1b3f94; color: #fff; padding: 16px 24px; }
+  .bar h1 { margin: 0; font-size: 20px; }
+  .bar p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+  .wrap { max-width: 1000px; margin: 20px auto; padding: 0 20px 60px; display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+  .panel { background: #fff; border: 1px solid #d9dee6; border-radius: 6px; padding: 16px; }
+  h2 { color: #16366b; font-size: 16px; margin: 0 0 12px; }
+  h3 { color: #16366b; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; margin: 18px 0 8px; border-bottom: 1px solid #e6eaf0; padding-bottom: 4px; }
+  label { display: block; font-weight: bold; margin: 10px 0 4px; color: #33404f; }
+  input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #c3cbd6; border-radius: 4px; font-size: 14px; font-family: inherit; }
+  textarea { min-height: 54px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { background: #1b3f94; color: #fff; border: 0; border-radius: 4px; padding: 10px 18px; font-weight: bold; cursor: pointer; font-size: 14px; }
+  .btn:hover { background: #163578; }
+  .btn.secondary { background: #e7ebf1; color: #1f2733; }
+  .btn.secondary:hover { background: #d7deea; }
+  .btn.danger { background: #b23b3b; }
+  .btn.danger:hover { background: #932f2f; }
+  .list .card { border: 1px solid #e0e5ec; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+  .list .card strong { color: #16366b; }
+  .list .card .meta { color: #5a6675; font-size: 12px; margin: 3px 0 8px; }
+  .list .card .card-actions { display: flex; gap: 8px; }
+  .list .card .card-actions button { padding: 5px 12px; font-size: 12px; }
+  .msg { margin: 10px 0 0; font-size: 13px; color: #1b5e20; min-height: 18px; }
+  .msg.err { color: #b23b3b; }
+  .hint { font-size: 12px; color: #5a6675; margin: 0 0 10px; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Records Admin</h1>
+    <p>Ek jagah data daalo — Visa Verification aur NZeTA Check Status dono yahi se padhte hain (localStorage: nzetaLocalRecords).</p>
+  </div>
+
+  <div class="wrap">
+    <div class="panel list-panel">
+      <h2>Saved records</h2>
+      <p class="hint">Passport number match hone par wahi record dono pages pe dikhta hai.</p>
+      <div id="list" class="list"></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">Add new record</h2>
+      <form id="recForm" autocomplete="off">
+        <input type="hidden" id="f_id">
+
+        <h3>Visa holder</h3>
+        <div class="row2">
+          <div><label>Family name</label><input id="f_familyName" type="text"></div>
+          <div><label>First name(s)</label><input id="f_firstNames" type="text"></div>
+        </div>
+        <div class="row2">
+          <div><label>Date of birth</label><input id="f_dateOfBirth" type="date"></div>
+          <div><label>Gender</label>
+            <select id="f_gender"><option value="">—</option><option>Male</option><option>Female</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label>Nationality / Citizenship</label>
+            <select id="f_nationality">
+              <option value="">— Select country —</option>
+              <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Botswana</option><option>Brazil</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Eritrea</option><option>Estonia</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Greenland</option><option>Grenada</option><option>Guadeloupe</option><option>Guam</option><option>Guatemala</option><option>Guinea</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>Northern Mariana Islands</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Samoa</option><option>San Marino</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United States of America</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+            </select>
+          </div>
+          <div><label>INZ client number</label><input id="f_inzClientNumber" type="text"></div>
+        </div>
+        <div class="row2">
+          <div><label>Passport number *</label><input id="f_passportNumber" type="text" placeholder="e.g. C9204843"></div>
+          <div><label>Passport expiry date</label><input id="f_passportExpiryDate" type="date"></div>
+        </div>
+
+        <h3>eTA / status (Check Status page)</h3>
+        <div class="row2">
+          <div><label>eTA reference number</label><input id="f_etaReferenceNumber" type="text"></div>
+          <div><label>Status</label>
+            <select id="f_etaStatus"><option>Approved</option><option>In Processing</option><option>Refused</option><option>Declined</option><option>Pending</option><option>Invalid</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label>eTA expiry date</label><input id="f_etaExpiryDate" type="date"></div>
+          <div></div>
+        </div>
+        <label>Conditions</label><textarea id="f_conditions"></textarea>
+
+        <h3>Visa details (Visa Verification result)</h3>
+        <div class="row2">
+          <div><label>Visa type</label><input id="f_visaType" type="text" placeholder="e.g. WORK"></div>
+          <div><label>Visa category</label><input id="f_visaCategory" type="text" placeholder="e.g. Accredited Employer Work Visa (AEWV)"></div>
+        </div>
+        <div class="row2">
+          <div><label>Visa start date</label><input id="f_visaStartDate" type="date"></div>
+          <div><label>First entry before</label><input id="f_firstEntryBefore" type="date"></div>
+        </div>
+        <div class="row2">
+          <div><label>Number of entries</label><input id="f_numberOfEntries" type="text" placeholder="e.g. Multiple"></div>
+          <div><label>Visa expiry date</label><input id="f_visaExpiryDate" type="date"></div>
+        </div>
+
+        <h3>Visa conditions</h3>
+        <div><label>Approved employer</label><input id="f_approvedEmployer" type="text"></div>
+        <div class="row2">
+          <div><label>Occupation</label><input id="f_occupation" type="text"></div>
+          <div><label>Work location</label><input id="f_workLocation" type="text"></div>
+        </div>
+
+        <h3>Result footer</h3>
+        <div class="row2">
+          <div><label>Enquiry date</label><input id="f_enquiryDate" type="date"></div>
+          <div><label>Valid as at</label><input id="f_validAsAt" type="date"></div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Save record</button>
+          <button type="button" class="btn secondary" id="newBtn">Clear / New</button>
+        </div>
+        <div id="msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var KEY = "nzetaLocalRecords";
+
+  // Default seed — same demo record the Visa Verification page uses.
+  var SEED = [{
+    id: "r67a07f2420de4ca4",
+    etaReferenceNumber: "Demo1232",
+    passportNumber: "C9204843",
+    citizenship: "India",
+    etaStatus: "Approved",
+    etaExpiryDate: "2029-12-20",
+    conditions: "",
+    passportExpiryDate: "2033-01-24",
+    dateOfBirth: "1990-04-15",
+    updatedAt: new Date().toISOString(),
+    familyName: "SINGH",
+    firstNames: "MANDEEP",
+    passportNationality: "India",
+    gender: "Male",
+    consentGiven: true,
+    inzClientNumber: "12345678",
+    visaType: "WORK",
+    visaCategory: "Accredited Employer Work Visa (AEWV)",
+    visaStartDate: "2026-12-20",
+    firstEntryBefore: "2027-12-20",
+    numberOfEntries: "Multiple",
+    visaExpiryDate: "2029-12-20",
+    approvedEmployer: "Kiwi Crown Logistics Limited",
+    occupation: "Warehouse Supervisor (ANZSCO 599612)",
+    workLocation: "Auckland, New Zealand",
+    enquiryDate: "2026-12-16",
+    validAsAt: "2026-12-16"
+  }];
+
+  var FIELDS = ["familyName","firstNames","dateOfBirth","gender","inzClientNumber",
+    "passportNumber","passportExpiryDate","etaReferenceNumber","etaStatus","etaExpiryDate",
+    "conditions","visaType","visaCategory","visaStartDate","firstEntryBefore","numberOfEntries",
+    "visaExpiryDate","approvedEmployer","occupation","workLocation","enquiryDate","validAsAt"];
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) return p; }
+    } catch (e) {}
+    return null;
+  }
+  function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+
+  var records = load();
+  if (!records || !records.length) { records = SEED.slice(); save(records); }
+
+  var listEl = document.getElementById("list");
+  var form = document.getElementById("recForm");
+  var msg = document.getElementById("msg");
+  var formTitle = document.getElementById("formTitle");
+  function g(id) { return document.getElementById(id); }
+  function showMsg(t, isErr) { msg.textContent = t; msg.className = "msg" + (isErr ? " err" : ""); }
+
+  function renderList() {
+    if (!records.length) { listEl.innerHTML = '<p class="hint">Koi record nahi. Right side se add karo.</p>'; return; }
+    listEl.innerHTML = records.map(function (r) {
+      return '<div class="card" data-id="' + r.id + '">' +
+        '<strong>' + esc(r.passportNumber || "(no passport)") + '</strong>' +
+        '<div class="meta">' + esc([r.familyName, r.firstNames].filter(Boolean).join(" ")) +
+        (r.visaType ? " · " + esc(r.visaType) : "") + "</div>" +
+        '<div class="card-actions">' +
+        '<button type="button" class="btn secondary" data-edit="' + r.id + '">Edit</button>' +
+        '<button type="button" class="btn danger" data-del="' + r.id + '">Delete</button>' +
+        "</div></div>";
+    }).join("");
+  }
+  function esc(v) { return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function clearForm() {
+    g("f_id").value = "";
+    FIELDS.forEach(function (f) { g("f_" + f).value = ""; });
+    g("f_nationality").value = "";
+    g("f_etaStatus").value = "Approved";
+    formTitle.textContent = "Add new record";
+    showMsg("");
+  }
+
+  function fillForm(r) {
+    g("f_id").value = r.id || "";
+    FIELDS.forEach(function (f) { g("f_" + f).value = r[f] == null ? "" : r[f]; });
+    g("f_nationality").value = r.passportNationality || r.citizenship || "";
+    formTitle.textContent = "Edit record";
+    showMsg("Editing — Save se update hoga.");
+  }
+
+  function newId() { return "r" + Date.now().toString(16) + Math.floor(Math.random() * 1e6).toString(16); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var passport = g("f_passportNumber").value.trim();
+    if (!passport) { showMsg("Passport number zaroori hai.", true); return; }
+
+    var nat = g("f_nationality").value.trim();
+    var id = g("f_id").value || newId();
+    var rec = { id: id, updatedAt: new Date().toISOString(), consentGiven: true,
+      citizenship: nat, passportNationality: nat };
+    FIELDS.forEach(function (f) { rec[f] = g("f_" + f).value.trim ? g("f_" + f).value.trim() : g("f_" + f).value; });
+
+    var idx = -1;
+    for (var i = 0; i < records.length; i++) { if (records[i].id === id) { idx = i; break; } }
+    if (idx >= 0) records[idx] = rec; else records.push(rec);
+    save(records);
+    renderList();
+    clearForm();
+    showMsg("Saved. Ab Visa Verification aur Check Status dono me dikhega.");
+  });
+
+  g("newBtn").addEventListener("click", clearForm);
+
+  listEl.addEventListener("click", function (e) {
+    var ed = e.target.getAttribute("data-edit");
+    var dl = e.target.getAttribute("data-del");
+    if (ed) {
+      for (var i = 0; i < records.length; i++) if (records[i].id === ed) { fillForm(records[i]); window.scrollTo(0, 0); break; }
+    }
+    if (dl) {
+      if (!confirm("Is record ko delete karein?")) return;
+      records = records.filter(function (r) { return r.id !== dl; });
+      save(records);
+      renderList();
+      clearForm();
+      showMsg("Deleted.");
+    }
+  });
+
+  renderList();
+  clearForm();
+})();
+</script>
+</body>
+</html>

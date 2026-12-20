@@ -1,0 +1,455 @@
+html, body, ul, ol, li, dl, dt, dd, p, div, img, h1, h2, h3, h4, h5, h6, form, fieldset, a { border: 0px; margin: 0px; outline: 0px; padding: 0px; }
+
+html { font-size: 100.01%; }
+
+body { background: url("../images/bg-page.png") repeat-x rgb(230, 230, 230); color: rgb(77, 77, 77); font: 62.5% / 1.5em verdana, geneva, sans-serif; }
+
+.internal h1 { border-bottom: 1px solid rgb(222, 166, 0); }
+
+a, a:visited { color: rgb(0, 0, 0); text-decoration: underline; }
+
+a:hover { color: rgb(0, 102, 153); text-decoration: underline; }
+
+h1 { color: rgb(0, 153, 204); font: 2em / 28px verdana, geneva, sans-serif; margin-bottom: 5px; }
+
+.internal h1 { border-bottom: 1px solid rgb(222, 166, 0); }
+
+h2 { float: left; font-size: 1em; margin: 1em 0px 0.5em; width: 100%; }
+
+h3 { color: rgb(0, 102, 153); float: left; font-size: 1em; padding-bottom: 0.6em; width: auto; }
+
+#pageWrapper h3 span { color: rgb(255, 0, 0); padding-left: 0.25em; position: absolute; }
+
+h4 { color: rgb(0, 0, 0); font-size: 1em; }
+
+p { clear: both; margin-bottom: 1em; position: relative; }
+
+hr { border-top: 1px dashed rgb(143, 209, 238); color: rgb(255, 255, 255); clear: both; margin: 1em 0px; }
+
+legend { margin: -9999px; position: absolute; }
+
+#pageWrapper { background: url("../images/bg-border.png") 163px 0px repeat-y rgb(255, 255, 255); margin: auto; position: relative; width: 820px; }
+
+.innerContainer { background: url("../images/bg-shadow.png") repeat-y rgb(255, 255, 255); float: left; font-size: 1.1em; padding: 0px 25px 1em; position: relative; width: 770px; }
+
+.header { background: rgb(0, 153, 204); float: left; height: 115px; position: relative; width: 100%; }
+
+.header ul { bottom: 15px; font-size: 1.2em; position: absolute; right: 10px; }
+
+.header li { float: left; list-style: none none; margin-right: 15px; }
+
+.header a, .header a:link, .header a:visited { color: rgb(255, 255, 255); font-weight: bold; text-decoration: none; }
+
+.header a:hover { text-decoration: underline; }
+
+.logo { background: url("../images/logo-immigrationNZ.gif") no-repeat; display: block; float: left; height: 85px; margin: 20px 25px 0px; width: 400px; }
+
+.breadcrumbs { background: url("../images/bg-breadcrumb.png") repeat-x rgb(255, 255, 255); float: left; height: 1.7em; text-indent: 10px; padding: 10px 0px 4px; width: 100%; }
+
+.breadcrumbs ul { background: url("../images/icon-home.png") no-repeat; margin-left: 30px; padding-left: 15px; }
+
+.breadcrumbs li { display: inline; font-size: 1.2em; list-style-type: none; margin-right: 3px; }
+
+.breadcrumbs a:link, .breadcrumbs a:visited { background: url("../images/arrow-breadcrumb.gif") right 0.4em no-repeat; color: rgb(102, 102, 102); padding-right: 10px; text-decoration: underline; }
+
+.login { border-width: 0px 1px 1px; border-style: none dashed dashed; border-color: currentcolor rgb(204, 204, 204) rgb(204, 204, 204); border-image: none; float: right; margin: 0px 1em 0px 0.75em; padding: 1em 0px; width: 275px; }
+
+.login div { clear: both; padding: 0px 1em; }
+
+.login div div { padding: 0px; }
+
+.login span.fauxLabel { display: inline-block; font-weight: normal; width: 8em; }
+
+.login span { float: left; font-weight: bold; padding-bottom: 0.5em; width: 11em; hyphens: auto; }
+
+* html .login span { padding-bottom: 0px; }
+
+.login a:link, .login a:visited { color: rgb(51, 102, 153); float: right; position: relative; }
+
+.login a:hover { color: rgb(0, 160, 221); }
+
+.firstLogin { float: left; }
+
+.firstLogin span.fauxLabel { width: 6em; }
+
+.firstLogin span { width: 13.2em; }
+
+.mainNav { float: left; margin-top: 1em; padding-bottom: 0.5em; width: 163px; }
+
+.mainNav ul { float: left; text-align: left; width: 153px; }
+
+.mainNav li { float: left; list-style: none; }
+
+.mainNav a:link, .mainNav a:visited { color: rgb(0, 153, 204); display: block; float: left; font-size: 1.1em; font-weight: bold; padding: 2px 0px 2px 10px; text-decoration: none; width: 135px; }
+
+.internal .mainNav ul ul, .mainNav ul ul { margin: 0px 0px 0px 10px; padding: 0px; }
+
+.mainNav ul ul a:link, .mainNav ul ul a:visited { background: url("../images/arrow.png") 0px 6px no-repeat; color: rgb(77, 77, 77); font-size: 1em; font-weight: normal; padding-left: 12px; }
+
+.mainNav ul ul a:hover { color: rgb(0, 0, 0); }
+
+.content { float: right; margin: 10px 0.5em 90px 0px; position: relative; width: 590px; }
+
+* html .content { margin-right: 0.25em; }
+
+.logos { border-top: 1px solid rgb(187, 187, 187); bottom: 0px; float: right; padding: 20px 0px; position: absolute; right: 19px; width: 609px; }
+
+.logos ul { float: left; }
+
+.logos li { float: left; list-style: none none; margin-right: 12px; }
+
+* html .logos li { margin-right: 10px; }
+
+.logos a { float: left; }
+
+.form { float: left; margin-bottom: 1em; width: 100%; }
+
+fieldset, .form div { float: left; padding-bottom: 0.5em; width: 100%; }
+
+fieldset { width: 99%; }
+
+.form span { color: rgb(51, 102, 153); float: left; padding: 0.2em 0px; }
+
+.column span { width: 10em; }
+
+.form label, .form span.fauxLabel { color: rgb(51, 51, 51); display: inline-block; padding: 0.2em 0px 0.2em 2em; width: 12em; }
+
+.form label span, .form .fauxLabel span, span.mandatory { color: rgb(255, 0, 0); float: none; padding-left: 0.25em; }
+
+label.small { padding: 0px 0.5em 0px 0px; width: 5em; }
+
+.form input { margin-right: 0.25em; width: 13.5em; }
+
+.form input.long { width: 24.5em; }
+
+.form select { width: 14em; }
+
+.form select.long { width: auto; }
+
+.form input.medium { width: 5.5em; }
+
+input.small { width: 2.2em; }
+
+select.small { width: 6em; }
+
+.form textarea { width: 55%; }
+
+.form .column { float: left; width: 45%; }
+
+.hasTopLabels div { margin-right: 0.5em; width: auto; }
+
+* html .hasTopLabels div { width: 40%; }
+
+.hasTopLabels label { display: block; padding: 0px; width: 100%; }
+
+.hasTopLabels span { margin: 1.75em 1.25em 0px 0px; width: 1em; }
+
+.form .hasBtmLabels { width: 50%; }
+
+.hasBtmLabels div, .hasBtmLabels label { width: 2.5em; }
+
+.hasBtmLabels label { padding: 0px; }
+
+.hasBtmLabels input { width: 1.5em; }
+
+.hasBtmLabels .fauxLabel { margin: 0px 0.4em 0px 0px; }
+
+.hasBtmLabels span { float: left; margin: 0.25em 0.5em 0.25em 0.25em; }
+
+.form .radio { clear: both; margin-right: 3em; width: 80%; }
+
+.form .radio div { clear: both; }
+
+.form .radio div.indent { padding-left: 14em; width: 80%; }
+
+.radio input { float: left; margin: 0px; width: 2em; }
+
+.radio .indent input.long { margin-left: 2.2em; width: 19.7em; }
+
+.form div.radio label { float: left; padding: 0px 1em 0px 0px; width: 85%; display: inline !important; }
+
+.form div.radioStudent label { width: 12em !important; }
+
+span.FileName { width: 60% !important; overflow-wrap: break-word !important; display: block !important; }
+
+.form .radio td { vertical-align: top; }
+
+.check input { margin-left: -0.5em; width: 2em; }
+
+.check table input { float: left; }
+
+.check .indent input { margin: 0px; }
+
+.check .indent input.long { margin-left: 1.9em; width: 20em; }
+
+.form div.check label { padding: 0px 0.5em 0px 0px; width: auto; }
+
+.check .indent label { margin-right: 0.75em; }
+
+.form div.check label.hasHelp { padding: 0.2em 0px 0.2em 2em; width: 12em; }
+
+.form .check .indent { padding-left: 14.25em; width: auto; }
+
+.form .check table label { display: inline !important; width: 85%; }
+
+.form .check td { vertical-align: top; }
+
+.pushDown { margin-top: 5px; }
+
+.form div.dates { margin-left: 4px; padding: 0px; width: 400px; }
+
+div.dates label { padding: 0px; width: auto; }
+
+div.dates img { margin-right: 2em; }
+
+.hasHelp { background: url("../images/icon-help.gif") 0px center no-repeat; }
+
+h2.hasHelp { padding: 0.25em 2em; width: 50%; }
+
+h3.hasHelp { padding: 0.25em 2em; width: 50%; }
+
+.removePadding label, .removePadding span.fauxLabel { padding-left: 0px; }
+
+.form .hasNote { width: 14.4em; }
+
+.note { font-size: 0.8em; padding-left: 2.5em; }
+
+.error { float: left; width: 100%; }
+
+.error ul { background-color: rgb(255, 225, 255); clear: both; color: rgb(255, 0, 0); margin-bottom: 1em; padding: 2em; width: 90%; }
+
+.error li { list-style-type: circle; }
+
+.BulletParagraphs { float: left; width: 100%; }
+
+.BulletParagraphs ul { clear: both; margin-bottom: 0em; padding: 2em; width: 90%; }
+
+.form .indent { float: left; width: 60%; padding-left: 0.5em; }
+
+.form .indent label { padding: 0px; width: 9em; }
+
+.hasButton label, .hasButton select { float: left; }
+
+.hasButton select, .hasButton input { margin: 0px; }
+
+.hasButton select { margin-left: 5px; }
+
+.hasButton .buttons { float: left; margin: 0px 0.5em; padding: 0px; width: auto; }
+
+.hasButton .buttons input { background-color: rgb(0, 153, 204); height: 20px; }
+
+.hasButton .buttons span.btnCorner1, .hasButton .buttons span.btnCorner2 { display: none; }
+
+.tabs { float: left; width: 100%; }
+
+.tabs li { background: url("../images/tab-inactive-corner.gif") right 0px no-repeat; float: left; list-style: none none; margin-right: 3px; padding-right: 9px; }
+
+.tabs a, .tabs a:link, .tabs a:visited { background: url("../images/tab-inactive.gif") no-repeat; float: left; padding: 0.25em 1em; text-decoration: none; }
+
+.tabs li.current { background: url("../images/tab-active-corner.gif") right 0px no-repeat; font-weight: bold; position: relative; top: 1px; }
+
+.tabs li.current a, .tabs li.current a:link, .tabs li.current a:visited { background: url("../images/tab-active.gif") no-repeat; }
+
+.tabContainer { border: 1px solid rgb(202, 199, 173); float: left; padding: 0px 1em 2em; width: 550px; }
+
+.tabContainer table { margin-bottom: 1em; }
+
+.tabContainer .paging { margin: 0px 0px 0.5em; }
+
+.tabContainer .buttons { margin: 0px; }
+
+.tabContainer fieldset { margin: 0px; padding: 0px; }
+
+table.results { border: 1px solid rgb(0, 153, 204); clear: both; width: 100%; }
+
+.results th, .results td { border-width: 0px 1px 0px 0px; border-style: none dashed none none; border-color: currentcolor rgb(0, 153, 204) currentcolor currentcolor; border-image: none; padding: 0.5em; width: 16%; }
+
+.results th { background-color: rgb(178, 224, 240); border-bottom: 1px solid rgb(0, 153, 204); text-align: left; }
+
+.paging { color: rgb(153, 153, 153); float: left; margin: 1em 0px; width: 100%; }
+
+.paging li { float: left; list-style: none; padding: 0px 0.5em; }
+
+.paging li.current { background-color: rgb(143, 209, 238); border: 1px solid rgb(0, 160, 221); color: rgb(51, 51, 51); font-weight: bold; }
+
+.steps { border-left: 1px dashed rgb(204, 204, 204); float: right; font-size: 0.9em; padding-left: 1em; position: absolute; right: 0px; top: 4em; }
+
+.steps li { list-style: none; padding-left: 1em; }
+
+.steps li.current { background: url("../images/arrow-step.gif") 0px 0.5em no-repeat; color: rgb(0, 160, 221); font-weight: bold; }
+
+.nextToStep { clear: both; width: 58%; }
+
+.scrollable { clear: both; height: 35em; margin-bottom: 2em; overflow: hidden auto; width: 580px; }
+
+.scrollable p { position: static; }
+
+.scrollable ul, .scrollable ol { margin: 0px 0px 1em 3em; }
+
+.buttons { float: left; height: 26px; margin: 2em 0px; width: 100%; }
+
+.NoAccountbuttons { margin: 0px 0px 3em; }
+
+.buttons input { border-style: none; border-color: inherit; border-width: 0px; background-color: rgb(0, 153, 204); color: rgb(255, 255, 255); cursor: pointer; float: left; font: bold 1em verdana; padding: 5px 7px; overflow: visible; width: auto; margin-left: 5px; margin-right: 0px; margin-top: 0px; }
+
+.buttons span { display: none; }
+
+.CollasableButton { background-color: rgb(255, 255, 255); border: 0px; color: rgb(51, 102, 153); cursor: pointer; font: bold 1em verdana; margin: 1em 0px 0.5em; }
+
+.highlight { background-color: rgb(199, 230, 243); padding: 1em 1em 1em 1.5em; width: 94%; }
+
+.otherResults .highlight { background-color: rgb(229, 229, 229); }
+
+.highlight span.fauxLabel { padding-left: 0px; width: 5em; }
+
+.highlight span.long { padding-right: 1em; width: auto; }
+
+.highlight hr { margin: 0px 0px 0.5em; border-color: rgb(51, 102, 153); color: rgb(198, 231, 247); }
+
+.otherResults .highlight hr { border-color: rgb(153, 153, 153); color: rgb(229, 229, 229); }
+
+.footer { background: url("../images/bg-shadow-footer.png") repeat-y rgb(230, 230, 230); clear: both; height: 34px; padding: 0px 19px; width: 782px; }
+
+.footer ul { border-style: solid; border-color: rgb(187, 187, 187); border-image: none; border-width: 1px 0px; float: left; padding-top: 10px; width: 782px; }
+
+.footer li { float: left; font-size: 1.1em; line-height: 0.7; list-style: none; padding-bottom: 10px; }
+
+.footer a, .footer a:link, .footer a:visited { color: rgb(77, 77, 77); padding: 0px 5px; text-decoration: none; }
+
+.footer a:hover { text-decoration: underline; }
+
+.footer img { margin-top: -10px; }
+
+.hidden { margin: -9999px; position: absolute; }
+
+li.last, li.last a, li.last a:link, li.last a:visited { border: 0px; }
+
+.icon { height: 16px; margin: 0px; padding: 0px; }
+
+.inquiryResultPositive { padding-left: 40px; background: url("../images/inquiry-result-positive.gif") 0.5em 1em no-repeat rgb(199, 230, 243); width: 90%; }
+
+.inquiryResultWarning { padding-left: 40px; background: url("../images/inquiry-result-warning.gif") 0.5em 1em no-repeat rgb(199, 230, 243); width: 90%; }
+
+.inquiryResultNegative { padding-left: 40px; background: url("../images/inquiry-result-negative.gif") 0.5em 1em no-repeat rgb(199, 230, 243); width: 90%; }
+
+.studentEnquiryDetail { padding: 15px 0px; }
+
+.studentEnquiryDetail a { float: right; margin-right: 10px; }
+
+li.borderbottom { border-bottom: 1px solid rgb(210, 210, 210); margin-bottom: 15px; padding-bottom: 5px; width: 90%; }
+
+.EditResultAnswer input { display: inline; margin-right: 10px; height: auto !important; }
+
+.EditResultAnswer label { font-size: 10px; font-family: verdana; display: inline; float: right; padding: 0px !important; width: auto !important; }
+
+.EditResultAnswer table { float: right; }
+
+.EditResultAnswer td { width: auto; }
+
+.visaconsent { margin-top: 15px; }
+
+.visaconsent input { width: 15px; margin-left: 10px; }
+
+.visaconsent label { width: 280px; padding: 0px; }
+
+span.truncate { position: absolute; width: 360px; overflow: hidden; text-overflow: ellipsis; }
+
+html, body, ul, ol, li, dl, dt, dd, p, div, img, h1, h2, h3, h4, h5, h6, form, fieldset, a { border: 0px; margin: 0px; outline: 0px; padding: 0px; }
+
+body { color: rgb(0, 0, 0); font: 10pt / 12pt verdana, arial, sans-serif; }
+
+a, a:visited { color: rgb(0, 0, 0); text-decoration: underline; }
+
+h1 { color: rgb(0, 0, 0); font-size: 14pt; line-height: 28px; margin-bottom: 10px; text-transform: uppercase; }
+
+h2 { font-size: 12pt; margin: 10px 0px; }
+
+h3 { color: rgb(153, 153, 153); font-size: 12pt; }
+
+h4 { color: rgb(0, 0, 0); font-size: 11pt; }
+
+p { margin-bottom: 10px; }
+
+hr { border-top: 1px dashed rgb(143, 209, 238); color: rgb(153, 153, 153); margin: 10px 0px; }
+
+legend, .breadcrumbs, .login, .mainNav, .paging, .steps, .buttons, .footer, .hidden { display: none; }
+
+.logo { text-decoration: none; }
+
+.logo .hidden { border-bottom: 1px solid rgb(222, 222, 222); display: block; font-size: 14pt; margin-bottom: 10px; padding-bottom: 5px; }
+
+.form { float: left; margin-bottom: 10px; width: 100%; }
+
+fieldset, .form div { float: left; padding-bottom: 5px; width: 100%; }
+
+.form span { color: rgb(153, 153, 153); float: left; }
+
+.column span { width: 120px; }
+
+.form label, .form span.fauxLabel { color: rgb(51, 51, 51); display: inline-block; width: 134px; }
+
+.form .column { float: left; width: 45%; }
+
+div.highlight { border: 1px solid rgb(153, 153, 153); float: left; padding: 10px; width: 95%; }
+
+.ajax__calendar_container { padding: 4px; cursor: default; width: 170px; font-size: 11px; text-align: center; font-family: tahoma, verdana, helvetica; }
+
+.ajax__calendar_body { height: 139px; width: 170px; position: relative; overflow: hidden; margin: auto; }
+
+.ajax__calendar_days, .ajax__calendar_months, .ajax__calendar_years { top: 0px; left: 0px; height: 139px; width: 170px; position: absolute; text-align: center; margin: auto; }
+
+.ajax__calendar_container table { padding: 0px; margin: 0px; font-size: 11px; }
+
+.ajax__calendar_container td { padding: 0px; margin: 0px; font-size: 11px; }
+
+.ajax__calendar_header { height: 20px; width: 100%; }
+
+.ajax__calendar_prev { cursor: pointer; width: 15px; height: 15px; float: left; background-repeat: no-repeat; background-position: 50% 50%; background-image: url("WebResource.axd?d=Kxxby-8fi2UtPr7C5oC99Fpj51pNv69AToUAh3Z228NB-JHiv4-VlzTwixnVvAn4dAgOCXc3QZl8_7G4IgIZX6OggnYe9qrzWSpgcVaysAAgs4eLEDBmVwZgZsC-bD0KAfDrbApfZcknueijGZew-_8_ED_Shrm7UyS4dSFBsjs1&t=637441495960000000"); }
+
+.ajax__calendar_next { cursor: pointer; width: 15px; height: 15px; float: right; background-repeat: no-repeat; background-position: 50% 50%; background-image: url("WebResource.axd?d=DwO7RwQp_OoI_2pUOXL-oqoDC4smqRF_142yPBqTUGTzT0YXbdCU53OZ0smiosQm7HHhdKBp9lSw4mokPabhCQPZBQTrQmrpLugCAGmVAixmCjyp60qiN4tCacTbdQUT68eI3PeSYcno7tzJw7k64FmqebqrIKmWgk__9FiRFro1&t=637441495960000000"); }
+
+.ajax__calendar_title { cursor: pointer; font-weight: bold; margin-left: 15px; margin-right: 15px; }
+
+.ajax__calendar_footer { height: 15px; }
+
+.ajax__calendar_today { cursor: pointer; padding-top: 3px; }
+
+.ajax__calendar_dayname { height: 17px; width: 17px; text-align: right; padding: 0px 2px; }
+
+.ajax__calendar_day { height: 17px; width: 18px; text-align: right; padding: 0px 2px; cursor: pointer; }
+
+.ajax__calendar_month { height: 44px; width: 40px; text-align: center; cursor: pointer; overflow: hidden; }
+
+.ajax__calendar_year { height: 44px; width: 40px; text-align: center; cursor: pointer; overflow: hidden; }
+
+.ajax__calendar .ajax__calendar_container { border: 1px solid rgb(100, 100, 100); background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); }
+
+.ajax__calendar .ajax__calendar_footer { border-top: 1px solid rgb(245, 245, 245); }
+
+.ajax__calendar .ajax__calendar_dayname { border-bottom: 1px solid rgb(245, 245, 245); }
+
+.ajax__calendar .ajax__calendar_day { border: 1px solid rgb(255, 255, 255); }
+
+.ajax__calendar .ajax__calendar_month { border: 1px solid rgb(255, 255, 255); }
+
+.ajax__calendar .ajax__calendar_year { border: 1px solid rgb(255, 255, 255); }
+
+.ajax__calendar .ajax__calendar_active .ajax__calendar_day { background-color: rgb(237, 249, 255); border-color: rgb(0, 102, 204); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_active .ajax__calendar_month { background-color: rgb(237, 249, 255); border-color: rgb(0, 102, 204); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_active .ajax__calendar_year { background-color: rgb(237, 249, 255); border-color: rgb(0, 102, 204); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_other .ajax__calendar_day { background-color: rgb(255, 255, 255); border-color: rgb(255, 255, 255); color: rgb(100, 100, 100); }
+
+.ajax__calendar .ajax__calendar_other .ajax__calendar_year { background-color: rgb(255, 255, 255); border-color: rgb(255, 255, 255); color: rgb(100, 100, 100); }
+
+.ajax__calendar .ajax__calendar_hover .ajax__calendar_day { background-color: rgb(237, 249, 255); border-color: rgb(218, 242, 252); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_hover .ajax__calendar_month { background-color: rgb(237, 249, 255); border-color: rgb(218, 242, 252); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_hover .ajax__calendar_year { background-color: rgb(237, 249, 255); border-color: rgb(218, 242, 252); color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_hover .ajax__calendar_title { color: rgb(0, 102, 204); }
+
+.ajax__calendar .ajax__calendar_hover .ajax__calendar_today { color: rgb(0, 102, 204); }

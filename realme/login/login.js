@@ -20,6 +20,23 @@
   var caps = document.getElementById('capsLockMessage');
   var params = new URLSearchParams(location.search);
   var ret = params.get('return') || params.get('redirect') || '';
+  // Page that routed the user into this login, passed as ?from= by site.js
+  var fromPage = params.get('from') || '';
+  if (fromPage) {
+    try { sessionStorage.setItem('realmeLoginFrom', fromPage); } catch (err) {}
+  }
+
+  // Boolean: true when the login was launched from the Visa Verification Service page
+  var fromVisaVerification = /the-visa-verification-service/i.test(fromPage);
+  if (fromVisaVerification) {
+    try { sessionStorage.setItem('realmeFromVisaVerification', '1'); } catch (err) {}
+  }
+
+  function prettyFrom(path) {
+    var clean = path.split('?')[0].split('#')[0].replace(/\/+$/, '');
+    var last = clean.split('/').filter(Boolean).pop() || 'home';
+    return last.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
 
   function resolveReturn(url) {
     if (!url) return '/nzeta/check-status/';
@@ -51,7 +68,17 @@
     backLink.setAttribute('data-realmebaseurl', 'https://www.realme.govt.nz');
     backLink.addEventListener('click', function (e) {
       e.preventDefault();
-      window.location.href = '/';
+      // Return to the page the user came from, if we know it
+      window.location.href = fromPage || '/';
+    });
+  }
+
+  // Show which Immigration NZ page sent the user here (both mobile + desktop copies)
+  if (fromPage) {
+    var msg =
+      'You\u2019ve been redirected from \u201C' + prettyFrom(fromPage) + '\u201D so you can log in with RealMe';
+    Array.prototype.forEach.call(document.querySelectorAll('.details'), function (el) {
+      if (/redirected/i.test(el.textContent)) el.textContent = msg;
     });
   }
 
@@ -135,7 +162,10 @@
       if (u === 'CPCONSULENZA@gmail.com' && p === 'CPCONSULENZA@1221') {
         if (nextBtn) nextBtn.style.display = 'none';
         try { sessionStorage.setItem('realmeCloneUser', u); } catch (err) {}
-        var go = resolveReturn(ret);
+        // Visa Verification Service login lands on its own info page; normal login keeps the usual return.
+        var go = fromVisaVerification
+          ? '/process-to-apply/once-you-have-a-visa/manage-your-visa-and-passport/visa-verification-confirmation/'
+          : resolveReturn(ret);
         setTimeout(function () {
           location.href = go;
         }, 400);

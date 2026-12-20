@@ -1,0 +1,890 @@
+/* ****** Default Tag Styles ****** */
+html, body, ul, ol, li, 
+dl, dt, dd, p, div, img,
+h1, h2, h3, h4, h5, h6, 
+form, fieldset, a { 
+	border: 0;
+	margin: 0;
+	outline: 0; 
+	padding: 0; 
+} 
+html { font-size: 100.01%; }
+
+body { 
+	background: #e6e6e6 url(../images/bg-page.png) repeat-x;
+	color: #4d4d4d;
+	font: normal 62.5%/1.5em verdana, geneva, sans-serif;
+}
+
+.internal h1 { border-bottom: 1px solid #dea600; }
+
+a, a:visited {
+    color: #000;
+	text-decoration: underline;
+}
+a:hover {
+    color: #006699;
+	text-decoration: underline;
+}
+
+
+
+h1 {
+	color: #0099cc;
+	font: normal 2em verdana, geneva, sans-serif;
+	line-height: 28px;
+	margin-bottom: 5px;
+}
+.internal h1 { border-bottom: 1px solid #dea600; }
+
+h2 {
+    float: left;
+    font-size: 1em;
+	margin: 1em 0 .5em;
+	width: 100%;
+}
+h3 {
+    color: #006699;
+    float: left;
+    font-size: 1em;
+	padding-bottom: .6em;
+	width: auto;
+}
+#pageWrapper h3 span {
+	color: #ff0000;
+	padding-left: .25em;
+	position: absolute;
+}
+
+h4 {
+	color: #000;
+	font-size: 1em;
+}
+
+p {
+    clear: both;
+    margin-bottom: 1em; 
+    position: relative;
+}
+
+hr {
+	border-top: 1px dashed #8fd1ee;
+	color: #fff;
+	clear: both;
+	margin: 1em 0;
+}
+
+legend {
+	margin: -9999px;
+	position: absolute;
+}
+
+/* Main Containers */
+#pageWrapper {
+    background: #fff url(../images/bg-border.png) repeat-y 163px 0;
+	margin: auto;
+	position: relative;
+	width: 820px; 
+}
+.innerContainer {
+	background: #fff url(../images/bg-shadow.png) repeat-y;
+	float: left;
+	font-size: 1.1em;
+	padding: 0 25px 1em;
+	position: relative;
+	width: 770px; 
+}
+
+/* ****** Header Styles ****** */
+.header {
+   	background: #0099cc none;
+	float: left;
+	height: 115px;
+	position: relative;
+	width: 100%;
+}
+.header ul {
+    bottom: 15px;
+    font-size: 1.2em;
+    position: absolute;
+    right: 10px;    
+}
+.header li  {
+    float: left;
+    list-style: none none;
+    margin-right: 15px;
+}
+.header a,
+.header a:link,
+.header a:visited {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+.header a:hover { text-decoration: underline; }
+
+.logo {
+	background: transparent url(../images/logo-immigrationNZ.gif) no-repeat;
+	display: block;
+	float: left;
+	height: 85px;
+	margin: 20px 25px 0;	
+	width: 400px;
+}
+	
+.breadcrumbs {
+	background: #fff url(../images/bg-breadcrumb.png) repeat-x;
+	float: left;
+	height: 1.7em;
+	text-indent: 10px;
+	padding: 10px 0 4px;
+	width: 100%; 
+}
+.breadcrumbs ul {
+    background: url(../images/icon-home.png) no-repeat;
+    margin-left: 30px; 
+    padding-left: 15px;
+}
+.breadcrumbs li {
+	display: inline;
+	font-size: 1.2em;	
+	list-style-type: none;
+	margin-right: 3px;
+}
+
+.breadcrumbs a:link,
+.breadcrumbs a:visited {
+	background: url(../images/arrow-breadcrumb.gif) no-repeat right .4em;
+	color: #666;
+	padding-right: 10px;
+	text-decoration: underline;
+}
+
+/* Login Area */
+.login {
+	border: 1px dashed #ccc;
+	border-top: 0;
+	float: right;
+	margin: 0 1em 0 .75em;
+	padding: 1em 0;
+	width: 275px; 
+}
+.login div { 
+	clear: both;
+	padding: 0 1em; 
+}
+.login div div { padding: 0; }
+
+.login span.fauxLabel { 
+	display: inline-block;
+	font-weight: normal;
+	width: 8em; 
+}
+.login span {
+    float: left;
+	font-weight: bold; 
+	padding-bottom: .5em;
+	width: 11em; 
+	-ms-word-break: normal;
+    -moz-word-break: normal;
+    -o-word-break: normal;
+    -webkit-hyphens: auto;
+    -moz-hyphens: none;
+    hyphens: auto;
+}
+
+* html .login span { padding-bottom: 0; }
+
+.login a:link,
+.login a:visited {
+	color: #336699;
+	float: right; 
+	position: relative;
+}
+.login a:hover { color: #00a0dd; }
+
+.firstLogin { float: left; }
+.firstLogin span.fauxLabel { width: 6.0em; }
+.firstLogin span { width: 13.2em }
+
+/* ****** Navigation Styles ****** */
+.mainNav {
+	float: left;
+	margin-top: 1em;
+	padding-bottom: .5em;
+	width: 163px;
+}
+
+.mainNav ul {
+	float: left;
+	text-align: left;
+	width: 153px;
+}
+
+.mainNav li {
+	float: left;
+	list-style: none; 
+}
+
+.mainNav a:link,
+.mainNav a:visited {
+	color: #0099cc;
+	display: block;
+	float: left;
+	font-size: 1.1em;
+	font-weight: bold;
+	padding: 2px 0 2px 10px;
+	text-decoration: none;
+	width: 135px;
+}
+
+.internal .mainNav ul ul,
+.mainNav ul ul { 
+	margin: 0 0 0 10px;
+	padding: 0;
+}
+
+.mainNav ul ul a:link,
+.mainNav ul ul a:visited {
+	background: url(../images/arrow.png) no-repeat 0 6px;
+	color: #4d4d4d;
+	font-size: 1em;
+	font-weight: normal;
+	padding-left: 12px;
+}
+.mainNav ul ul a:hover { color: #000; }
+
+/* ****** Content Styles ****** */
+.content {
+	float: right;
+	margin: 10px .5em 90px 0; 
+	position: relative;
+	width: 590px; 
+}
+* html .content { margin-right: .25em; }
+
+
+/* Logos */
+.logos {
+    border-top: 1px solid #bbb;
+    bottom: 0;
+    float: right;
+    padding: 20px 0;
+    position: absolute;
+    right: 19px;
+    width: 609px;  
+}
+
+
+.logos ul { float: left; }
+.logos li {
+    float: left;
+    list-style: none none;
+    margin-right: 12px;
+}
+* html .logos li { margin-right: 10px; }
+
+.logos a { float: left; }
+
+/* ****** Form Area Styles ****** */
+.form {
+	float: left;
+	margin-bottom: 1em;
+	width: 100%;
+}
+
+fieldset,
+.form div {
+	float: left;
+	padding-bottom: .5em;
+	width: 100%;
+}
+fieldset { width: 99%; }
+
+
+.form span { 
+	color: #336699; 
+	float: left;
+	padding: .2em 0; 
+}
+.column span { width: 10em; }
+
+.form label,
+.form span.fauxLabel {
+	color: #333;
+	display: inline-block;
+	padding: .2em 0 .2em 2em;
+	width: 12em;
+}
+
+.form label span,
+.form .fauxLabel span,
+span.mandatory { 
+	color: #ff0000; 
+	float: none;
+	padding-left: .25em;
+}
+
+label.small {
+	padding: 0 .5em 0 0;
+	width: 5em; 
+}
+
+.form input {
+	margin-right: .25em;
+	width: 13.5em;
+}
+.form input.long { width: 24.5em; }
+
+.form select { width: 14em; }
+.form select.long { width: auto; }
+
+.form input.medium { width: 5.5em; }
+
+input.small { width: 2.2em; }
+select.small { width: 6em; }
+
+.form textarea { width: 55%; }
+
+.form .column {
+	float: left;
+	width: 45%;
+}
+
+/* For when labels are on top of text boxes*/
+.hasTopLabels div {
+	margin-right: .5em;
+	width: auto;  
+}
+* html .hasTopLabels div { width: 40%; }
+
+.hasTopLabels label {
+	display: block;
+	padding: 0; 
+	width: 100%;
+}
+
+.hasTopLabels span {
+    margin: 1.75em 1.25em 0 0; 
+    width: 1em;
+}
+
+/* For when labels are underneath text boxes */
+.form .hasBtmLabels { width: 50%; }
+
+.hasBtmLabels div,
+.hasBtmLabels label { width: 2.5em; }
+
+.hasBtmLabels label { padding: 0; }
+
+.hasBtmLabels input { width: 1.5em; }
+
+.hasBtmLabels .fauxLabel { margin: 0 .4em 0 0; }
+
+.hasBtmLabels span { 
+	float: left; 
+	margin: .25em .5em .25em .25em;
+}
+
+/* radio buttons */
+.form .radio {
+	clear: both;
+	margin-right: 3em;
+	width: 80%; 
+}
+
+.form .radio div { clear: both; }
+.form .radio div.indent {
+    padding-left: 14em; 
+    width: 80%;
+}
+
+.radio input {
+	float: left;
+	margin: 0;
+	width: 2em; 
+}
+.radio .indent input.long {
+    margin-left: 2.2em;
+    width: 19.7em; 
+}
+
+.form div.radio label {
+	float: left;
+	padding: 0 1em 0 0;
+    display: inline !important;
+	width: 85%;
+}
+
+.form div.radioStudent label {
+width: 12em !important;
+}
+
+span.FileName {
+    width:60% !important; 
+    word-wrap: break-word !important; 
+    display: block !important;
+}
+
+
+.form .radio td { vertical-align: top; }
+
+/* Check */
+.check input {
+    margin-left: -0.5em;
+    width: 2em; 
+}
+.check table input { float: left; }
+
+.check .indent input { margin: 0; }
+.check .indent input.long {
+    margin-left: 1.9em;
+    width: 20em; 
+}
+
+.form div.check label {
+    padding: 0 .5em 0 0;
+    width: auto; 
+}
+.check .indent label { margin-right: .75em; }
+
+.form div.check label.hasHelp {
+    padding: .2em 0 .2em 2em;
+    width: 12em;
+}
+
+.form .check .indent {
+    padding-left: 14.25em; 
+    width: auto;
+}
+
+.form .check table label {
+    display: inline !important;
+    width: 85%;
+}
+.form .check td { vertical-align: top; }
+
+/* Dates in a row */
+.pushDown { margin-top: 5px; }
+.form div.dates {
+    margin-left: 4px;
+    padding: 0;
+    width: 400px;  
+}
+div.dates label {
+    padding: 0;
+    width: auto;
+}
+div.dates img { margin-right: 2em; }
+
+
+/* For labels with help icons */
+.hasHelp { background: url(../images/icon-help.gif) no-repeat 0 center; }
+h2.hasHelp {
+    padding: .25em 2em;
+    width: 50%;
+}
+h3.hasHelp {
+    padding: .25em 2em;
+    width: 50%;
+}
+
+/* For when labels do not require spacing for help icon */
+.removePadding label,
+.removePadding span.fauxLabel  { padding-left: 0; }
+
+/* Notes */
+.form .hasNote { width: 14.4em; }
+.note {
+	font-size: .8em;
+	padding-left: 2.5em;
+}
+
+/* Error Messages */
+.error { 
+	float: left;
+	width: 100%;
+}
+.error ul {
+	background-color: #ffe1ff;
+	clear: both;
+	color: #ff0000;
+	margin-bottom: 1em;
+	padding: 2em;
+	width: 90%;	
+}
+.error li { list-style-type: circle; }
+
+/* Body Bullet Paragraphs */
+.BulletParagraphs { 
+	float: left;
+	width: 100%;
+}
+.BulletParagraphs ul {
+	
+	clear: both;
+	margin-bottom: 0em;
+	padding: 2em;
+	width: 90%;	
+}
+
+
+/* To place a set of fields next to a label */
+.form .indent {
+	float: left;
+	width: 60%;
+	padding-left: .5em;
+}
+.form .indent label {
+	padding: 0; 
+	width: 9em;
+}
+
+/* For fields with Buttons */
+.hasButton label,
+.hasButton select { float: left; }
+
+.hasButton select,
+.hasButton input { margin: 0; }
+
+.hasButton select { margin-left: 5px; }
+
+.hasButton .buttons {
+    float: left;
+    margin: 0 .5em 0;
+    padding: 0;
+    width: auto;
+}
+
+.hasButton .buttons input {
+    background-color: #0099cc; 
+    height: 20px;
+}
+.hasButton .buttons span.btnCorner1,
+.hasButton .buttons span.btnCorner2 { display: none; }
+
+/* Tabs / Tab Container */
+.tabs {
+    float: left;
+    width: 100%;
+}
+.tabs li {
+    background: url(../images/tab-inactive-corner.gif) no-repeat right 0; 
+    float: left;
+    list-style: none none;  
+    margin-right: 3px;
+    padding-right: 9px;
+}
+
+.tabs a,
+.tabs a:link,
+.tabs a:visited {
+    background: url(../images/tab-inactive.gif) no-repeat; 
+    float: left;
+    padding: .25em 1em;
+    text-decoration: none;
+}
+
+.tabs li.current {
+    background: url(../images/tab-active-corner.gif) no-repeat right 0; 
+    font-weight: bold;
+    position: relative;
+    top: 1px;
+}
+
+.tabs li.current a,
+.tabs li.current a:link,
+.tabs li.current a:visited { background: url(../images/tab-active.gif) no-repeat; }
+
+.tabContainer {
+    border: 1px solid #cac7ad;
+    float: left;
+    padding: 0 1em 2em;
+    width: 550px;
+}
+
+.tabContainer table { margin-bottom: 1em; }
+
+.tabContainer .paging { margin: 0 0 .5em; }
+.tabContainer .buttons{ margin: 0; }
+
+.tabContainer fieldset {
+    margin: 0; 
+    padding: 0;
+}
+
+/* Search results */
+table.results {
+	border: 1px solid #0099cc;
+	clear: both; 
+	width: 100%;
+}
+
+.results th,
+.results td {
+	border: 0;
+	border-right: 1px dashed #0099cc; 
+	padding: .5em;
+	width: 16%;
+}
+
+.results th {
+	background-color: #b2e0f0;
+	border-bottom: 1px solid #0099cc;
+	text-align: left;
+}
+
+/* Paging */
+.paging {
+	color: #999;
+	float: left;
+	margin: 1em 0; 
+	width: 100%;
+}
+.paging li {
+	float: left;
+	list-style: none;	
+	padding: 0 .5em;
+}
+
+.paging li.current {
+	background-color: #8fd1ee;
+	border: 1px solid #00a0dd;
+	color: #333;
+	font-weight: bold;
+}
+
+/* Steps */
+.steps { 
+	border-left: 1px dashed #ccc;
+	float: right;
+	font-size: .9em;
+	padding-left: 1em;
+	position: absolute;
+	right: 0;
+	top: 4em; 
+}
+.steps li {
+	list-style: none; 
+	padding-left: 1em;
+}
+.steps li.current {
+	background: url(../images/arrow-step.gif) no-repeat 0 .5em;
+	color: #00a0dd;
+	font-weight: bold;
+}
+
+.nextToStep {
+    clear: both; 
+    width: 58%; 
+}
+
+/* Scrollable page areas */
+.scrollable {
+	clear: both;
+	height: 35em;
+	margin-bottom: 2em;
+	overflow: hidden;
+	overflow-y: auto;
+	width: 580px;
+}
+.scrollable p { position: static; }
+
+.scrollable ul, 
+.scrollable ol { margin: 0 0 1em 3em; }
+
+/* Buttons */
+.buttons {
+	float: left;
+	height: 26px;
+	margin: 2em 0;
+	width: 100%;
+}
+.NoAccountbuttons 
+{
+    margin: 0 0 3em 0;
+}
+.buttons input {
+	border-style: none;
+    border-color: inherit;
+    border-width: 0;
+    background-color: #0099cc;
+	color: #fff;
+	cursor: pointer;
+	float: left;
+	font: bold 1em verdana;
+	padding: 5px 7px;
+    overflow: visible;
+	width: auto;
+    margin-left: 5px;
+    margin-right: 0;
+    margin-top: 0;
+}
+
+.buttons span { display: none; }
+
+.CollasableButton {
+    background-color: #fff;
+    border: 0;
+    color: #336699;
+	cursor: pointer;
+	font: bold 1em verdana; 
+	margin: 1em 0 0.5em;
+}
+
+.highlight 
+{
+	background-color: #c7e6f3;
+	padding: 1em 1em 1em 1.5em;
+	width: 94%;
+}
+
+.otherResults .highlight { background-color: #e5e5e5; }
+
+.highlight span.fauxLabel {
+    padding-left: 0; 
+    width: 5em;
+}
+
+.highlight span.long {
+    padding-right: 1em;
+    width: auto;
+}
+
+.highlight hr {
+    margin: 0 0 .5em; 
+    border-color: #336699;
+    color: #c6e7f7;
+}
+.otherResults .highlight hr {
+    border-color: #999;
+    color: #e5e5e5;
+}
+
+/* ****** Footer Styles ****** */
+.footer {
+	background: #e6e6e6 url(../images/bg-shadow-footer.png) repeat-y;
+	clear: both;
+	height: 34px;
+    padding: 0 19px;
+    width: 782px;
+}
+
+.footer ul {
+    border: 1px solid #bbb;
+    border-width: 1px 0;
+    float: left;
+    padding-top: 10px;
+    width: 782px;
+}
+.footer li {
+	float: left;
+    font-size: 1.1em;
+    line-height: .7;
+	list-style: none;
+	padding-bottom: 10px;
+}
+
+.footer a,
+.footer a:link,
+.footer a:visited {
+    color: #4d4d4d;
+    padding: 0 5px;
+    text-decoration: none;
+}
+.footer a:hover { text-decoration: underline; }
+
+.footer img { margin-top: -10px; }
+
+/* General Styles */
+.hidden {
+	margin: -9999px;
+	position: absolute;
+}
+li.last,
+li.last a,
+li.last a:link,
+li.last a:visited { border: 0; }
+
+.icon {background:/images/width:16px;height:16px;margin:0px;padding:0px;}
+
+
+
+
+.inquiryResultPositive  {padding-left: 40px; background: #c7e6f3 url(../images/inquiry-result-positive.gif) no-repeat 0.5em 1em; width:90%;}
+.inquiryResultWarning  {padding-left: 40px; background: #c7e6f3 url(../images/inquiry-result-warning.gif) no-repeat 0.5em 1em; width:90%;}
+.inquiryResultNegative  {padding-left: 40px; background: #c7e6f3 url(../images/inquiry-result-negative.gif) no-repeat 0.5em 1em; width:90%;}
+
+
+/* ****** Student enquiry styles ****** */
+.studentEnquiryDetail {
+    padding: 15px 0 15px 0;
+}
+
+.studentEnquiryDetail a {
+    float: right;
+    margin-right: 10px;
+}
+
+
+li.borderbottom {
+  border-bottom: 1px solid rgb(210, 210, 210);
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  width: 90%;
+}
+
+.EditResultAnswer input 
+{
+    height: auto !important;
+    display: inline;
+    margin-right: 10px;
+}
+
+.EditResultAnswer label 
+{
+    padding:0 0 0 0!important;
+    font-size: 10px;
+    font-family: verdana;
+    display: inline;
+    float: right;
+    width: auto !important;
+}
+
+.EditResultAnswer table {
+    float: right;
+}
+
+.EditResultAnswer td {
+    width: auto;
+}
+
+
+
+
+
+/* ********** VISA VERFIICATION ENQUIRY ************** */
+.visaconsent {
+    margin-top: 15px;
+}
+
+.visaconsent input {
+    width: 15px;
+    margin-left: 10px;
+}
+
+.visaconsent label {
+    width: 280px;
+    padding: 0px;
+}
+
+
+
+/* fix long name in span */
+span.truncate {
+    position: absolute;
+    width: 360px;
+    overflow: hidden;
+    -moz-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+}

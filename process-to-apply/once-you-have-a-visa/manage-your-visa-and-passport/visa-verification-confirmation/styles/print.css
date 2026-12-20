@@ -1,0 +1,101 @@
+/* ****** Default Tag Styles ****** */
+html, body, ul, ol, li, 
+dl, dt, dd, p, div, img,
+h1, h2, h3, h4, h5, h6, 
+form, fieldset, a { 
+	border: 0;
+	margin: 0;
+	outline: 0; 
+	padding: 0; 
+} 
+
+body { 
+	color: #000;
+	font: normal 10pt/12pt verdana, arial, sans-serif;
+}
+
+a, a:visited {
+    color: #000;
+	text-decoration: underline;
+}
+
+
+h1 {
+	color: #000;
+	font-size: 14pt;
+	line-height: 28px;
+	margin-bottom: 10px;
+	text-transform: uppercase;	
+}
+h2 {
+    font-size: 12pt;
+	margin: 10px 0;
+}
+h3 {
+    color: #999;
+    font-size: 12pt;
+	padding-bottom: 5px 0 10px;
+}
+h4 {
+	color: #000;
+	font-size: 11pt;
+}
+
+p { margin-bottom: 10px; }
+
+hr {
+	border-top: 1px dashed #8fd1ee;
+	color: #999;
+	margin: 10px 0;
+}
+
+/* hidden areas */
+legend, .breadcrumbs, .login, .mainNav,
+.paging, .steps, .buttons, .footer, .hidden { display: none; }
+
+.logo { text-decoration: none; }
+.logo .hidden {
+    border-bottom: 1px solid #dedede;    
+    display: block;
+    font-size: 14pt;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+}
+
+/* ****** Form Area Styles ****** */
+.form {
+	float: left;
+	margin-bottom: 10px;
+	width: 100%;
+}
+
+fieldset,
+.form div {
+	float: left;
+	padding-bottom: 5px;
+	width: 100%;
+}
+
+.form span { 
+	color: #999; 
+	float: left;
+}
+.column span { width: 120px; }
+
+.form label,
+.form span.fauxLabel {
+	color: #333;
+	display: inline-block;
+	width: 134px;
+}
+.form .column {
+	float: left;
+	width: 45%;
+}
+
+div.highlight {
+	border: 1px solid #999;
+	float: left;
+	padding: 10px;
+	width: 95%;
+}

@@ -159,6 +159,16 @@
         });
     }
 
+    function realmeLogin() {
+      // Flag the page the login was launched from, so the RealMe clone can show it
+      return (
+        "/realme/login/?return=" +
+        encodeURIComponent("/nzeta/check-status/") +
+        "&from=" +
+        encodeURIComponent(location.pathname + location.search)
+      );
+    }
+
     function mapCloneUrl(url) {
       if (!url) return url;
       var u = String(url).toLowerCase();
@@ -176,10 +186,7 @@
         u.indexOf("onlineservices.immigration.govt.nz") !== -1 ||
         u.indexOf("visaview.immigration.govt.nz") !== -1
       ) {
-        return (
-          "/realme/login/?return=" +
-          encodeURIComponent("/nzeta/check-status/")
-        );
+        return realmeLogin();
       }
       if (u.indexOf("formshelp/parent-resident") !== -1) {
         return prefix + "process-to-apply/";
@@ -189,10 +196,7 @@
       }
       if (u.indexOf("http") === 0) {
         // any other absolute external login/service CTA → RealMe clone → NZeTA
-        return (
-          "/realme/login/?return=" +
-          encodeURIComponent("/nzeta/check-status/")
-        );
+        return realmeLogin();
       }
       return url;
     }
@@ -866,6 +870,39 @@
       if (!parent) return;
       while (tw.firstChild) parent.insertBefore(tw.firstChild, tw);
       parent.removeChild(tw);
+    });
+  })();
+
+  // Login / online-service CTAs in page content → RealMe clone → NZeTA
+  // (header Login button already opens the modal; this covers inline content links)
+  (function initContentLoginLinks() {
+    var LOGIN_HOSTS = [
+      "visaview.immigration.govt.nz",
+      "apply.immigration.govt.nz",
+      "online.immigration.govt.nz",
+      "onlineservices.immigration.govt.nz",
+      "nzeta.immigration.govt.nz",
+      "login.realme.govt.nz",
+      "account.home.realme.govt.nz",
+      "www.realme.govt.nz",
+      "realme.govt.nz",
+    ];
+    // Flag the page the login was launched from, so the RealMe clone can show it
+    var from = location.pathname + location.search;
+    var target =
+      "/realme/login/?return=" +
+      encodeURIComponent("/nzeta/check-status/") +
+      "&from=" +
+      encodeURIComponent(from);
+    qsa("main a[href]").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").toLowerCase();
+      var hit = LOGIN_HOSTS.some(function (h) {
+        return href.indexOf(h) !== -1;
+      });
+      if (!hit) return;
+      a.setAttribute("href", href.indexOf("nzeta.immigration.govt.nz") !== -1 ? "/nzeta/check-status/" : target);
+      a.removeAttribute("target");
+      a.removeAttribute("rel");
     });
   })();
 
