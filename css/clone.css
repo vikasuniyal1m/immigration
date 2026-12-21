@@ -1670,6 +1670,25 @@ body.mega-nav-is-open {
   text-decoration: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
+.mobile-drawer__login {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2rem;
+  background: var(--inz-blue);
+  color: #fff;
+  border: 0.2rem solid var(--inz-blue);
+  border-radius: 0.4rem;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-family-gustan);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.mobile-drawer__login:hover {
+  background: var(--inz-blue-darker);
+  border-color: var(--inz-blue-darker);
+}
 .splash-search__input {
   width: 100%;
   margin: 1rem 0;

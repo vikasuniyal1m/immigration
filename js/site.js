@@ -134,6 +134,22 @@
   bindToggle("[data-open-search]", "[data-close-search]", "#search-modal");
   bindToggle("[data-open-menu]", "[data-close-menu]", "#mobile-drawer");
 
+  // Live mobile menu has a Login button under the quick links; the drawer markup on every page lacks it.
+  (function addMobileDrawerLogin() {
+    var drawer = qs("#mobile-drawer");
+    if (!drawer || !qs("#login-modal") || qs("[data-open-login]", drawer)) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "modal__button--wrapper mobile-drawer__login";
+    btn.setAttribute("data-open-login", "");
+    btn.setAttribute("aria-label", "Open login modal");
+    btn.textContent = "Login";
+    btn.addEventListener("click", function () {
+      drawer.hidden = true;
+    });
+    drawer.appendChild(btn);
+  })();
+
   // Login decision tree (mirrors live Immigration NZ splash login)
   (function initLoginTree() {
     var modal = qs("#login-modal");
