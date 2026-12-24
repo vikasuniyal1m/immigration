@@ -167,7 +167,7 @@
         </div>
 
         <h3>Result PDF</h3>
-        <p class="hint">Upload a PDF here. It is saved in <strong>visa-verification-confirmation/pdfs/</strong> using the passport number as the file name. Download result (PDF) uses this file.</p>
+        <p class="hint">Upload a PDF here. It is saved with the passport number as the file name. Download result (PDF) uses this file.</p>
         <label>PDF file</label>
         <input id="f_pdf" type="file" accept="application/pdf,.pdf">
         <p id="pdfStatus" class="hint">Enter a passport number to see the PDF status.</p>
@@ -381,13 +381,43 @@
     return "../visa-verification-confirmation/pdfs/" + encodeURIComponent(pdfName(pass)) + ".pdf";
   }
   function setPdfStatus(text) { g("pdfStatus").textContent = text; }
+  function resolvePdf(pass) {
+    var name = pdfName(pass);
+    if (!name) return Promise.resolve("");
+    var local = pdfHref(name);
+    function fromApi() {
+      return fetch("/api/visa-pdf?passportNumber=" + encodeURIComponent(name), { cache: "no-store" }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return data && data.ok && data.url ? data.url : "";
+        });
+      }).catch(function () { return ""; });
+    }
+    return fetch(local, { method: "HEAD", cache: "no-store" }).then(function (res) {
+      return res.ok ? local : fromApi();
+    }).catch(fromApi);
+  }
   function checkPdf(pass) {
     var name = pdfName(pass);
     if (!name) { setPdfStatus("Enter a passport number to see the PDF status."); return; }
-    fetch(pdfHref(name), { method: "HEAD", cache: "no-store" }).then(function (res) {
-      setPdfStatus(res.ok ? ("PDF available: " + name + ".pdf") : ("PDF is not available: " + name + ".pdf"));
-    }).catch(function () {
-      setPdfStatus("PDF is not available: " + name + ".pdf");
+    resolvePdf(name).then(function (href) {
+      setPdfStatus(href ? ("PDF available: " + name + ".pdf") : ("PDF is not available: " + name + ".pdf"));
+    });
+  }
+  function uploadPdfToBlob(name, file) {
+    return file.slice(0, 4).arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      var sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+      if (sig !== "%PDF") throw new Error("Only PDF files can be uploaded.");
+      if (file.size > 15 * 1024 * 1024) throw new Error("The PDF must be 15 MB or smaller.");
+      return import("https://esm.sh/@vercel/blob@3.0.1/client");
+    }).then(function (mod) {
+      return mod.upload("pdfs/" + name + ".pdf", file, {
+        access: "public",
+        handleUploadUrl: "/api/visa-pdf",
+        contentType: "application/pdf"
+      });
+    }).then(function (blob) {
+      return { ok: true, file: name + ".pdf", url: blob.url };
     });
   }
   function uploadPdf(pass) {
@@ -403,9 +433,13 @@
     body.append("pdf", file, name + ".pdf");
     return fetch("/api/visa-pdf", { method: "POST", body: body }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || !data.ok) throw new Error(data.error || "PDF could not be saved. Start the local server with python serve.py.");
-        return data;
+        if (res.ok && data.ok) return data;
+        if (data && data.error) throw new Error(data.error);
+        return uploadPdfToBlob(name, file);
       });
+    }).catch(function (err) {
+      if (err && err.message && err.message !== "Failed to fetch") throw err;
+      return uploadPdfToBlob(name, file);
     });
   }
 
@@ -497,19 +531,12 @@
     showViewMsg("");
     setPdfView(pass ? ("Checking " + pass + ".pdf") : "—", "");
     if (pass) {
-      var href = pdfHref(pass);
-      fetch(href, { method: "HEAD", cache: "no-store" }).then(function (res) {
+      resolvePdf(pass).then(function (href) {
         if (viewRecord !== r) return;
-        viewPdfReady = !!res.ok;
-        viewPdfUrl = res.ok ? href : "";
-        g("downloadPdfBtn").href = res.ok ? href : "#";
-        setPdfView(res.ok ? (pass + ".pdf") : "PDF is not available.", res.ok ? "ok" : "bad");
-      }).catch(function () {
-        if (viewRecord !== r) return;
-        viewPdfReady = false;
-        viewPdfUrl = "";
-        g("downloadPdfBtn").href = "#";
-        setPdfView("PDF is not available.", "bad");
+        viewPdfReady = !!href;
+        viewPdfUrl = href || "";
+        g("downloadPdfBtn").href = href || "#";
+        setPdfView(href ? (pass + ".pdf") : "PDF is not available.", href ? "ok" : "bad");
       });
     }
     markActive(r.id);
@@ -570,7 +597,7 @@
     if (!name) return Promise.resolve();
     return fetch("/api/visa-pdf?passportNumber=" + encodeURIComponent(name), { method: "DELETE" }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || !data.ok) throw new Error(data.error || "PDF could not be deleted. Start the local server with python serve.py.");
+        if (!res.ok || !data.ok) throw new Error(data.error || "PDF could not be deleted.");
         return data;
       });
     });
@@ -604,7 +631,7 @@
     }
     uploadPdf(passport).then(function () {
       clearForm();
-      showMsg("Saved. The PDF was saved to the folder.");
+      showMsg("Saved. The PDF was saved.");
     }).catch(function (err) {
       showMsg("Record saved, but the PDF was not saved: " + err.message, true);
       checkPdf(passport);
@@ -614,13 +641,10 @@
   g("viewPdfBtn").addEventListener("click", function () {
     var passport = g("f_passportNumber").value.trim();
     if (!passport) { showMsg("Passport number is required.", true); return; }
-    var href = pdfHref(passport);
-    fetch(href, { method: "HEAD", cache: "no-store" }).then(function (res) {
-      if (!res.ok) { showMsg("PDF is not available: " + pdfName(passport) + ".pdf", true); return; }
+    resolvePdf(passport).then(function (href) {
+      if (!href) { showMsg("PDF is not available: " + pdfName(passport) + ".pdf", true); return; }
       var opened = window.open(href, "_blank");
       if (!opened) showMsg("PDF could not be opened. Allow pop-ups for this page.", true);
-    }).catch(function () {
-      showMsg("PDF is not available: " + pdfName(passport) + ".pdf", true);
     });
   });
 
