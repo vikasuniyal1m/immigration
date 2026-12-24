@@ -1,4 +1,4 @@
-import { del, head, put } from "@vercel/blob";
+import { BlobNotFoundError, del, head, put } from "@vercel/blob";
 import { handleUpload } from "@vercel/blob/client";
 
 const MAX_PDF_BYTES = 15 * 1024 * 1024;
@@ -21,7 +21,7 @@ async function findBlob(passport) {
   try {
     return await head(blobPath(passport));
   } catch (error) {
-    if (error && error.name === "BlobNotFoundError") return null;
+    if (error instanceof BlobNotFoundError) return null;
     throw error;
   }
 }
